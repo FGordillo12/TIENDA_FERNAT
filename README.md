@@ -9,7 +9,7 @@ Tema inicial Online Store 2.0, hecho con Liquid, plantillas JSON, CSS y JavaScri
 - Si las categorías todavía no tienen colección asignada, la portada presenta automáticamente productos del catálogo general. El catálogo de la portada también carga productos de la colección especial “Todos”.
 - Colección, búsqueda básica, ficha de producto con variantes y página de carrito conectadas al catálogo de Shopify.
 - Productos en tarjetas con ventana de selección y adición al carrito sin abrir la ficha completa. La portada no muestra boletín ni enlace a catálogo completo.
-- Diseño adaptable a móvil y escritorio.
+- Diseño adaptable: en móvil conserva la composición de avatar grande a la izquierda y productos a la derecha; encabezado fijo y barra de niveles despejada.
 - Encabezado flotante con logo, acceso al carrito mediante icono y contador que se actualiza al añadir productos.
 - Carrito lateral derecho con fondo desenfocado, borde azul luminoso, edición de cantidades, quitar productos y cierre con la X, clic fuera o tecla Escape.
 - Fondo de temporada optimizado en WebP y encuadrado para móvil/escritorio.
@@ -43,6 +43,7 @@ Dropi u otro proveedor de dropshipping se conecta mediante su app/integración c
 ## Antes de lanzar
 
 Agrega tus productos, fotos, colecciones, menú y políticas; configura pagos, envíos, impuestos, dominio y cualquier integración de dropshipping; verifica precios, inventario, pedidos de prueba y el checkout de tu plan. Para que Shopify cobre $0 de envío al alcanzar la meta, configura además una tarifa de envío gratis con mínimo de $100.000 COP en **Configuración → Envío y entrega** para cada zona donde ofrecerás esa promoción. El medidor del tema no cambia por sí solo las tarifas del checkout. El tema no incluye credenciales, pagos, inventario ni una cuenta de Shopify.
+
 
 
 
