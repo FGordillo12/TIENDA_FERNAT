@@ -8,7 +8,7 @@
     <button class="header-icon-button music-toggle" type="button" data-music-toggle aria-label="{% if music_url != blank %}Reproducir música{% else %}Configura un audio en Shopify{% endif %}" aria-pressed="false" title="{% if music_url != blank %}Reproducir música{% else %}Agrega un audio autorizado en la configuración del encabezado{% endif %}" {% if music_url == blank %}disabled{% endif %}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="music-muted" d="m16 9 5 6m0-6-5 6"/><path class="music-wave" d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
     </button>
-    <a class="cart-icon-button" href="{{ routes.cart_url }}" aria-label="Carrito, {{ cart.item_count }} productos" title="Carrito">
+    <a class="cart-icon-button" data-cart-open href="{{ routes.cart_url }}" aria-label="Carrito, {{ cart.item_count }} productos" title="Carrito">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
       <span class="cart-count-bubble" data-cart-count aria-live="polite" {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
       <span class="visually-hidden">Abrir carrito ({{ cart.item_count }} productos)</span>

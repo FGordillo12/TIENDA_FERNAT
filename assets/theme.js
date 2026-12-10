@@ -1,4 +1,35 @@
 const shopRoot = window.Shopify?.routes?.root || '/';
+const cartDrawer = document.querySelector('[data-cart-drawer]');
+const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+const formatCartMoney = (amount, currency = 'COP') => new Intl.NumberFormat(document.documentElement.lang || 'es-CO', { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount / 100);
+
+function renderCartDrawer(cart) {
+  if (!cartDrawer) return;
+  const itemsContainer = cartDrawer.querySelector('[data-cart-drawer-items]');
+  const count = cartDrawer.querySelector('[data-drawer-item-count]');
+  const subtotal = cartDrawer.querySelector('[data-cart-subtotal]');
+  const checkout = cartDrawer.querySelector('[data-cart-checkout]');
+  if (count) count.textContent = cart.item_count;
+  if (subtotal) subtotal.textContent = formatCartMoney(cart.total_price, cart.currency);
+  if (checkout) checkout.disabled = cart.item_count === 0;
+  if (!itemsContainer) return;
+  if (!cart.items?.length) {
+    itemsContainer.innerHTML = '<div class="cart-drawer__empty"><span>✦</span><p>Tu carrito está vacío.</p><small>Escoge tus productos en la tienda.</small></div>';
+    return;
+  }
+  itemsContainer.innerHTML = cart.items.map((item) => {
+    const title = escapeHtml(item.product_title || item.title);
+    const image = item.featured_image?.url || item.image;
+    const variant = item.variant_title && item.variant_title !== 'Default Title' ? `<small>${escapeHtml(item.variant_title)}</small>` : '';
+    return `<article class="cart-drawer__item" data-cart-line="${escapeHtml(item.key)}"><a class="cart-drawer__image" href="${escapeHtml(item.url || '#')}">${image ? `<img src="${escapeHtml(image)}" alt="${title}" loading="lazy">` : '<span>✦</span>'}</a><div class="cart-drawer__item-details"><a href="${escapeHtml(item.url || '#')}"><strong>${title}</strong></a>${variant}<div class="cart-drawer__line-bottom"><label>Cant.<input type="number" min="0" value="${Number(item.quantity)}" data-cart-line-quantity data-line-key="${escapeHtml(item.key)}" aria-label="Cantidad de ${title}"></label><strong>${formatCartMoney(item.final_line_price, cart.currency)}</strong></div><button class="cart-drawer__remove" type="button" data-cart-remove data-line-key="${escapeHtml(item.key)}">Quitar</button></div></article>`;
+  }).join('');
+}
+
+function updateCartUI(cart) {
+  document.querySelectorAll('[data-cart-count]').forEach((badge) => { badge.textContent = cart.item_count; badge.hidden = cart.item_count === 0; });
+  renderCartDrawer(cart);
+  document.dispatchEvent(new CustomEvent('cart:updated', { detail: cart }));
+}
 
 document.addEventListener('click', async (event) => {
   const musicToggle = event.target.closest('[data-music-toggle]');
@@ -24,6 +55,23 @@ document.addEventListener('click', async (event) => {
     }
     return;
   }
+  const cartOpen = event.target.closest('[data-cart-open]');
+  if (cartOpen && cartDrawer) {
+    event.preventDefault();
+    if (!cartDrawer.open) cartDrawer.showModal();
+    fetch(`${shopRoot}cart.js`).then((response) => response.ok ? response.json() : null).then((cart) => { if (cart) updateCartUI(cart); }).catch(() => {});
+    return;
+  }
+  const cartClose = event.target.closest('[data-cart-close]');
+  if (cartClose) { cartDrawer?.close(); return; }
+  const removeCartLine = event.target.closest('[data-cart-remove]');
+  if (removeCartLine) {
+    const key = removeCartLine.dataset.lineKey;
+    removeCartLine.disabled = true;
+    const response = await fetch(`${shopRoot}cart/change.js`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify({ id: key, quantity: 0 }) });
+    if (response.ok) updateCartUI(await response.json()); else removeCartLine.disabled = false;
+    return;
+  }
   const category = event.target.closest('[data-category-dialog]');
   if (category) {
     const picker = document.getElementById(category.dataset.categoryDialog);
@@ -47,11 +95,7 @@ document.addEventListener('click', async (event) => {
       const response = await fetch(`${shopRoot}cart/add.js`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify({ items }) });
       if (!response.ok) throw new Error('No se pudo añadir la selección. Revisa las cantidades disponibles.');
       const cartResponse = await fetch(`${shopRoot}cart.js`);
-      if (cartResponse.ok) {
-        const cart = await cartResponse.json();
-        document.querySelectorAll('[data-cart-count]').forEach((badge) => { badge.textContent = cart.item_count; badge.hidden = cart.item_count === 0; });
-        document.dispatchEvent(new CustomEvent('cart:updated', { detail: cart }));
-      }
+      if (cartResponse.ok) updateCartUI(await cartResponse.json());
       status.textContent = '¡Listo! Se añadieron tus productos.';
       dialog.querySelectorAll('[data-quantity]').forEach((input) => { input.value = 0; });
       setTimeout(() => dialog.close(), 900);
@@ -72,18 +116,28 @@ document.addEventListener('click', async (event) => {
     if (!response.ok) throw new Error('No se pudo añadir el producto');
     button.textContent = 'Añadido ✓';
     const cartResponse = await fetch(`${shopRoot}cart.js`);
-    if (cartResponse.ok) {
-      const cart = await cartResponse.json();
-      document.querySelectorAll('[data-cart-count]').forEach((badge) => { badge.textContent = cart.item_count; badge.hidden = cart.item_count === 0; });
-      document.dispatchEvent(new CustomEvent('cart:updated', { detail: cart }));
-    }
+    if (cartResponse.ok) updateCartUI(await cartResponse.json());
     setTimeout(() => { button.innerHTML = original; button.disabled = false; }, 1500);
   } catch (error) { form.submit(); }
 });
 
 document.addEventListener('click', (event) => {
   const dialog = event.target;
-  if (dialog instanceof HTMLDialogElement && dialog.classList.contains('picker-dialog') && event.target === dialog) dialog.close();
+  if (dialog instanceof HTMLDialogElement && event.target === dialog && (dialog === cartDrawer || dialog.classList.contains('picker-dialog'))) dialog.close();
+});
+
+document.addEventListener('change', async (event) => {
+  const quantity = event.target.closest('[data-cart-line-quantity]');
+  if (!quantity) return;
+  const lineKey = quantity.dataset.lineKey;
+  const nextQuantity = Math.max(0, Math.floor(Number(quantity.value) || 0));
+  quantity.disabled = true;
+  try {
+    const response = await fetch(`${shopRoot}cart/change.js`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify({ id: lineKey, quantity: nextQuantity }) });
+    if (!response.ok) throw new Error('No se pudo actualizar el carrito');
+    updateCartUI(await response.json());
+  } catch (_) { quantity.value = Math.max(1, nextQuantity); }
+  finally { quantity.disabled = false; }
 });
 
 const snowfall = document.querySelector('[data-snowfall]');

@@ -10,11 +10,13 @@
     {{ 'theme.css' | asset_url | stylesheet_tag }}
     {{ 'header.css' | asset_url | stylesheet_tag }}
     {{ 'header-state.css' | asset_url | stylesheet_tag }}
+    {{ 'cart-drawer.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
   </head>
   <body>
     <canvas class="snowfall" data-snowfall aria-hidden="true"></canvas>
     {% sections 'header-group' %}
+    {% render 'cart-drawer' %}
     <main id="MainContent" role="main">{{ content_for_layout }}</main>
     {% sections 'footer-group' %}
   </body>
