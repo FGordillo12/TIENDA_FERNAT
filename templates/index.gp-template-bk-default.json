@@ -46,13 +46,6 @@
             "title": "Accesorios",
             "icon": "✦"
           }
-        },
-        "cat6": {
-          "type": "category",
-          "settings": {
-            "title": "Ver todo",
-            "icon": "＋"
-          }
         }
       },
       "block_order": [
@@ -60,22 +53,12 @@
         "cat2",
         "cat3",
         "cat4",
-        "cat5",
-        "cat6"
+        "cat5"
       ],
       "settings": {}
-    },
-    "featured": {
-      "type": "featured-products",
-      "settings": {
-        "kicker": "CATÁLOGO DE TEMPORADA",
-        "heading": "Encuentra tu favorito",
-        "product_limit": 8
-      }
     }
   },
   "order": [
-    "hero",
-    "featured"
+    "hero"
   ]
 }
