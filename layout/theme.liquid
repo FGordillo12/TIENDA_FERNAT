@@ -8,6 +8,7 @@
     {{ content_for_header }}
     <script>window.Shopify=window.Shopify||{};window.Shopify.routes={{ routes | json }};</script>
     {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ 'seasonal-background.css' | asset_url | stylesheet_tag }}
     {{ 'header.css' | asset_url | stylesheet_tag }}
     {{ 'header-state.css' | asset_url | stylesheet_tag }}
     {{ 'cart-drawer.css' | asset_url | stylesheet_tag }}

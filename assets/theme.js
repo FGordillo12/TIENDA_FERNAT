@@ -12,6 +12,27 @@ function renderCartDrawer(cart) {
   if (count) count.textContent = cart.item_count;
   if (subtotal) subtotal.textContent = formatCartMoney(cart.total_price, cart.currency);
   if (checkout) checkout.disabled = cart.item_count === 0;
+  const shippingGoal = cartDrawer.querySelector('[data-free-shipping]');
+  if (shippingGoal) {
+    const goal = Number(shippingGoal.dataset.goalCents) || 10000000;
+    const shippingSubtotal = cart.items_subtotal_price ?? cart.total_price;
+    const progress = Math.min(100, Math.max(0, (shippingSubtotal / goal) * 100));
+    const remaining = Math.max(0, goal - shippingSubtotal);
+    const achieved = remaining === 0;
+    const title = shippingGoal.querySelector('[data-shipping-title]');
+    const note = shippingGoal.querySelector('[data-shipping-note]');
+    const fill = shippingGoal.querySelector('[data-shipping-fill]');
+    const marker = shippingGoal.querySelector('[data-shipping-marker]');
+    const progressBar = shippingGoal.querySelector('[data-shipping-progress]');
+    const goalAmount = shippingGoal.querySelector('[data-shipping-goal-amount]');
+    if (title) title.textContent = achieved ? '¡ENVÍO GRATIS DESBLOQUEADO!' : cart.item_count ? '¡YA CASI LO TIENES!' : '¡ARMA TU PEDIDO!';
+    if (note) note.textContent = achieved ? 'Tu pedido ya califica para envío gratis.' : cart.item_count ? `Añade ${formatCartMoney(remaining, cart.currency)} más para desbloquearlo.` : `Añade productos y llega a ${formatCartMoney(goal, cart.currency)} para el envío gratis.`;
+    if (fill) fill.style.width = `${progress}%`;
+    if (marker) marker.style.left = `${progress}%`;
+    if (progressBar) { progressBar.setAttribute('aria-valuenow', String(Math.round(progress))); progressBar.setAttribute('aria-valuetext', achieved ? 'Meta de envío gratis completada' : `${Math.round(progress)} por ciento de la meta`); }
+    if (goalAmount) goalAmount.textContent = formatCartMoney(goal, cart.currency);
+    shippingGoal.classList.toggle('is-achieved', achieved);
+  }
   if (!itemsContainer) return;
   if (!cart.items?.length) {
     itemsContainer.innerHTML = '<div class="cart-drawer__empty"><p>Tu carrito está vacío.</p><small>Escoge tus productos en la tienda.</small></div>';

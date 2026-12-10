@@ -12,6 +12,8 @@ Tema inicial Online Store 2.0, hecho con Liquid, plantillas JSON, CSS y JavaScri
 - Diseño adaptable a móvil y escritorio.
 - Encabezado flotante con logo, acceso al carrito mediante icono y contador que se actualiza al añadir productos.
 - Carrito lateral derecho con fondo desenfocado, borde azul luminoso, edición de cantidades, quitar productos y cierre con la X, clic fuera o tecla Escape.
+- Fondo de temporada optimizado en WebP y encuadrado para móvil/escritorio.
+- Medidor animado de envío gratis a partir de $100.000 COP; se actualiza al agregar, quitar o cambiar las cantidades del carrito.
 - Control de música conectado al archivo de Shopify Files `lo_logre_cancion.mp3`; se puede cambiar desde la configuración del Encabezado. El cliente reproduce o pausa la canción con el botón. La reproducción inicia tras pulsarlo, según las reglas del navegador.
 
 Los productos se administran desde **Shopify → Productos**. Aparecen en el catálogo de la página principal en cuanto están publicados en la tienda online. Para que el selector de cantidades agrupe productos, asígnalos a una colección y elige esa colección en el bloque Categorías desde el editor del tema. Elige también una colección en Productos destacados si quieres filtrar esa cuadrícula.
@@ -38,4 +40,4 @@ Dropi u otro proveedor de dropshipping se conecta mediante su app/integración c
 
 ## Antes de lanzar
 
-Agrega tus productos, fotos, colecciones, menú y políticas; configura pagos, envíos, impuestos, dominio y cualquier integración de dropshipping; verifica precios, inventario, pedidos de prueba y el checkout de tu plan. El tema no incluye credenciales, pagos, inventario ni una cuenta de Shopify.
+Agrega tus productos, fotos, colecciones, menú y políticas; configura pagos, envíos, impuestos, dominio y cualquier integración de dropshipping; verifica precios, inventario, pedidos de prueba y el checkout de tu plan. Para que Shopify cobre $0 de envío al alcanzar la meta, configura además una tarifa de envío gratis con mínimo de $100.000 COP en **Configuración → Envío y entrega** para cada zona donde ofrecerás esa promoción. El medidor del tema no cambia por sí solo las tarifas del checkout. El tema no incluye credenciales, pagos, inventario ni una cuenta de Shopify.

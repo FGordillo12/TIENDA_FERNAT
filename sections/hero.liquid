@@ -1,6 +1,6 @@
 {% assign store_products = collections.all.products %}
 <section class="winter-storefront" data-winter-storefront>
-  {% if section.settings.background != blank %}<div class="winter-storefront__background" style="background-image:url('{{ section.settings.background | image_url: width: 2400 }}')"></div>{% endif %}
+  <div class="winter-storefront__background"{% if section.settings.background != blank %} style="background-image:url('{{ section.settings.background | image_url: width: 2400 }}')"{% else %} style="background-image:url('{{ 'winter-night-background.webp' | asset_url }}')"{% endif %} aria-hidden="true"></div>
   <div class="winter-storefront__glow" aria-hidden="true"></div>
   <div class="winter-avatar" aria-label="Avatar de la tienda">
     <div class="winter-avatar__halo"></div>
