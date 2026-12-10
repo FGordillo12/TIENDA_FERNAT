@@ -12,6 +12,14 @@ function renderCartDrawer(cart) {
   if (count) count.textContent = cart.item_count;
   if (subtotal) subtotal.textContent = formatCartMoney(cart.total_price, cart.currency);
   if (checkout) checkout.disabled = cart.item_count === 0;
+  const whatsappOrder = cartDrawer.querySelector('[data-whatsapp-order]');
+  if (whatsappOrder) {
+    whatsappOrder.hidden = cart.item_count === 0;
+    const phone = cartDrawer.dataset.whatsappPhone || '573229683625';
+    const lines = (cart.items || []).map((item) => `• ${item.product_title || item.title}${item.variant_title && item.variant_title !== 'Default Title' ? ` (${item.variant_title})` : ''} — ${item.quantity} ud.`);
+    const message = ['Hola, quiero realizar este pedido:', ...lines, `Subtotal: ${formatCartMoney(cart.items_subtotal_price ?? cart.total_price, cart.currency)}`, '¿Me ayudan a confirmar disponibilidad y envío?'].join('\n');
+    whatsappOrder.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  }
   const shippingGoal = cartDrawer.querySelector('[data-free-shipping]');
   if (shippingGoal) {
     const goal = Number(shippingGoal.dataset.goalCents) || 10000000;
@@ -225,3 +233,4 @@ if (levelBar) {
   fetch(`${shopRoot}cart.js`).then((response) => response.ok ? response.json() : null).then((cart) => { if (cart) updateLevels(cart); }).catch(() => {});
   document.addEventListener('cart:updated', (event) => { if (event.detail) updateLevels(event.detail); });
 }
+
