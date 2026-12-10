@@ -14,7 +14,7 @@ function renderCartDrawer(cart) {
   if (checkout) checkout.disabled = cart.item_count === 0;
   if (!itemsContainer) return;
   if (!cart.items?.length) {
-    itemsContainer.innerHTML = '<div class="cart-drawer__empty"><span>✦</span><p>Tu carrito está vacío.</p><small>Escoge tus productos en la tienda.</small></div>';
+    itemsContainer.innerHTML = '<div class="cart-drawer__empty"><p>Tu carrito está vacío.</p><small>Escoge tus productos en la tienda.</small></div>';
     return;
   }
   itemsContainer.innerHTML = cart.items.map((item) => {
