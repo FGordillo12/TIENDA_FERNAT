@@ -16,7 +16,9 @@ Tema inicial Online Store 2.0, hecho con Liquid, plantillas JSON, CSS y JavaScri
 - Medidor animado de envío gratis desde $100.000 COP; se actualiza al agregar, quitar o cambiar cantidades. Pie de página adaptable con teléfono, políticas de privacidad/envío/reembolso de Shopify y acceso directo a WhatsApp. El carrito prepara el detalle del pedido (productos, variantes, cantidades y subtotal) para enviarlo al chat.
 - Control de música conectado al archivo de Shopify Files `lo_logre_cancion.mp3`; se puede cambiar desde la configuración del Encabezado. El cliente reproduce o pausa la canción con el botón. La reproducción inicia tras pulsarlo, según las reglas del navegador.
 
-El teléfono de atención se configura desde **Personalizar → Configuración del tema → Marca → Teléfono de WhatsApp** (predeterminado: 322 968 3625). El comprador puede escribir al negocio desde el pie o abrir el carrito y pulsar **Pedir por WhatsApp**; el mensaje queda prellenado para revisar y enviar. Mantén actualizadas las políticas legales desde Shopify para que sus enlaces aparezcan correctamente.`n`nLos productos se administran desde **Shopify → Productos**. Aparecen en el catálogo de la página principal en cuanto están publicados en la tienda online. Para que el selector de cantidades agrupe productos, asígnalos a una colección y elige esa colección en el bloque Categorías desde el editor del tema. Elige también una colección en Productos destacados si quieres filtrar esa cuadrícula.
+El teléfono de atención se configura desde **Personalizar → Configuración del tema → Marca → Teléfono de WhatsApp** (predeterminado: 322 968 3625). El comprador puede escribir al negocio desde el pie o abrir el carrito y pulsar **Pedir por WhatsApp**; el mensaje queda prellenado para revisar y enviar. Mantén actualizadas las políticas legales desde Shopify para que sus enlaces aparezcan correctamente.
+
+Los productos se administran desde **Shopify → Productos**. Aparecen en el catálogo de la página principal en cuanto están publicados en la tienda online. Para que el selector de cantidades agrupe productos, asígnalos a una colección y elige esa colección en el bloque Categorías desde el editor del tema. Elige también una colección en Productos destacados si quieres filtrar esa cuadrícula.
 
 ## Instalar como ZIP
 
@@ -41,4 +43,5 @@ Dropi u otro proveedor de dropshipping se conecta mediante su app/integración c
 ## Antes de lanzar
 
 Agrega tus productos, fotos, colecciones, menú y políticas; configura pagos, envíos, impuestos, dominio y cualquier integración de dropshipping; verifica precios, inventario, pedidos de prueba y el checkout de tu plan. Para que Shopify cobre $0 de envío al alcanzar la meta, configura además una tarifa de envío gratis con mínimo de $100.000 COP en **Configuración → Envío y entrega** para cada zona donde ofrecerás esa promoción. El medidor del tema no cambia por sí solo las tarifas del checkout. El tema no incluye credenciales, pagos, inventario ni una cuenta de Shopify.
+
 
