@@ -1,0 +1,6 @@
+<header class="site-header"><a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+  {% if settings.logo != blank %}<img class="brand__logo" src="{{ settings.logo | image_url: width: 520 }}" alt="{{ shop.name | escape }}" width="{{ settings.logo_width }}" style="max-width:{{ settings.logo_width }}px">{% else %}<span class="brand__mark">✦</span><span>{{ shop.name | escape }}</span>{% endif %}
+  </a><nav class="header-nav" aria-label="Navegación principal">{% for link in linklists.main-menu.links %}<a href="{{ link.url }}">{{ link.title }}</a>{% endfor %}</nav>
+  <a class="cart-pill" href="{{ routes.cart_url }}" aria-label="Carrito, {{ cart.item_count }} productos">Carrito <span>{{ cart.item_count }}</span></a>
+</header>
+{% schema %}{"name":"Encabezado","settings":[]}{% endschema %}
