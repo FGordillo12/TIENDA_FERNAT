@@ -2,6 +2,17 @@ const shopRoot = window.Shopify?.routes?.root || '/';
 const cartDrawer = document.querySelector('[data-cart-drawer]');
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const formatCartMoney = (amount, currency = 'COP') => new Intl.NumberFormat(document.documentElement.lang || 'es-CO', { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount / 100);
+function updatePickerTotal(dialog) {
+  if (!dialog) return;
+  const total = [...dialog.querySelectorAll('.picker-product')].reduce((sum, row) => {
+    const quantity = Math.max(0, Number(row.querySelector('[data-quantity]')?.value) || 0);
+    const variant = row.querySelector('[data-variant-select]');
+    const price = Number(variant?.selectedOptions?.[0]?.dataset.priceCents || variant?.dataset.priceCents || 0);
+    return sum + quantity * price;
+  }, 0);
+  const target = dialog.querySelector('[data-picker-total]');
+  if (target) target.textContent = formatCartMoney(total, window.Shopify?.currency?.active || 'COP');
+}
 
 function renderCartDrawer(cart) {
   if (!cartDrawer) return;
@@ -91,6 +102,24 @@ document.addEventListener('click', async (event) => {
     fetch(`${shopRoot}cart.js`).then((response) => response.ok ? response.json() : null).then((cart) => { if (cart) updateCartUI(cart); }).catch(() => {});
     return;
   }
+  const quickViewTrigger = event.target.closest('[data-quick-view]');
+  if (quickViewTrigger) {
+    const quickView = document.getElementById(quickViewTrigger.dataset.quickView);
+    if (quickView && !quickView.open) quickView.showModal();
+    updatePickerTotal(quickView);
+    return;
+  }
+  const quantityStep = event.target.closest('[data-quantity-step]');
+  if (quantityStep) {
+    const quantity = quantityStep.closest('.quantity-stepper')?.querySelector('[data-quantity]');
+    if (quantity && !quantity.disabled) {
+      const max = quantity.max === '' ? Infinity : Number(quantity.max);
+      quantity.value = Math.max(0, Math.min(max, (Number(quantity.value) || 0) + Number(quantityStep.dataset.quantityStep)));
+      quantity.dispatchEvent(new Event('change', { bubbles: true }));
+      updatePickerTotal(quantity.closest('dialog'));
+    }
+    return;
+  }
   const cartClose = event.target.closest('[data-cart-close]');
   if (cartClose) { cartDrawer?.close(); return; }
   const removeCartLine = event.target.closest('[data-cart-remove]');
@@ -127,6 +156,7 @@ document.addEventListener('click', async (event) => {
       if (cartResponse.ok) updateCartUI(await cartResponse.json());
       status.textContent = '¡Listo! Se añadieron tus productos.';
       dialog.querySelectorAll('[data-quantity]').forEach((input) => { input.value = 0; });
+      updatePickerTotal(dialog);
       setTimeout(() => dialog.close(), 900);
     } catch (error) {
       status.textContent = error.message;
@@ -155,6 +185,26 @@ document.addEventListener('click', (event) => {
   if (dialog instanceof HTMLDialogElement && event.target === dialog && (dialog === cartDrawer || dialog.classList.contains('picker-dialog'))) dialog.close();
 });
 
+document.addEventListener('change', (event) => {
+  const selector = event.target.closest('[data-variant-select]');
+  if (!selector || selector.tagName !== 'SELECT') return;
+  const option = selector.selectedOptions[0];
+  const row = selector.closest('.picker-product');
+  const quantity = row?.querySelector('[data-quantity]');
+  if (quantity) {
+    if (option.dataset.inventoryManaged && option.dataset.inventoryPolicy !== 'continue') {
+      quantity.max = option.dataset.inventory;
+      quantity.value = Math.min(Number(quantity.value) || 0, Number(option.dataset.inventory));
+    } else quantity.removeAttribute('max');
+  }
+  const price = row?.querySelector('[data-product-price]');
+  if (price && option.dataset.price) price.textContent = option.dataset.price;
+  updatePickerTotal(selector.closest('dialog'));
+});
+document.addEventListener('input', (event) => {
+  const quantity = event.target.closest('[data-quantity]');
+  if (quantity) updatePickerTotal(quantity.closest('dialog'));
+});
 document.addEventListener('change', async (event) => {
   const quantity = event.target.closest('[data-cart-line-quantity]');
   if (!quantity) return;
@@ -233,4 +283,8 @@ if (levelBar) {
   fetch(`${shopRoot}cart.js`).then((response) => response.ok ? response.json() : null).then((cart) => { if (cart) updateLevels(cart); }).catch(() => {});
   document.addEventListener('cart:updated', (event) => { if (event.detail) updateLevels(event.detail); });
 }
+
+
+
+
 
