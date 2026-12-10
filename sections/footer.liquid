@@ -2,27 +2,14 @@
 {% capture whatsapp_text %}Hola {{ shop.name }}, necesito ayuda con mi compra. ¿Podrían asesorarme?{% endcapture %}
 <footer class="site-footer site-footer--brand">
   <div class="footer-shell">
-    <div class="footer-brand">
-      <a class="footer-brand__name" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} — inicio">
-        {% if settings.logo != blank %}{{ settings.logo | image_url: width: 360 | image_tag: class: 'footer-brand__logo', loading: 'lazy', alt: shop.name }}{% else %}<span class="footer-brand__spark" aria-hidden="true">✦</span><span>{{ shop.name | escape }}</span>{% endif %}
-      </a>
-      <p>{{ section.settings.note | escape }}</p>
-      <span class="footer-brand__region">Atención en Colombia · Precios en {{ cart.currency.iso_code }}</span>
+    <a class="footer-brand__name" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} — inicio">
+      {% if settings.logo != blank %}{{ settings.logo | image_url: width: 360 | image_tag: class: 'footer-brand__logo', loading: 'lazy', alt: shop.name }}{% else %}<span class="footer-brand__spark" aria-hidden="true">✦</span><span>{{ shop.name | escape }}</span>{% endif %}
+    </a>
+    <div class="footer-details">
+      <p class="footer-location">Pasto, Nariño · Precios en pesos colombianos, sujetos a disponibilidad.</p>
+      <div class="footer-contact-links"><a href="https://wa.me/57{{ phone_digits }}?text={{ whatsapp_text | strip | url_encode }}" target="_blank" rel="noopener noreferrer">¿Necesitas ayuda con tu compra? Escríbenos por WhatsApp</a><a class="footer-phone" href="tel:+57{{ phone_digits }}">+57 {{ settings.support_phone | default: '322 968 3625' | escape }}</a></div>
     </div>
-    <div class="footer-contact">
-      <span class="eyebrow">ATENCIÓN PERSONALIZADA</span>
-      <h2>¿Necesitas ayuda?</h2>
-      <p>Te acompañamos para que elijas y recibas tu pedido.</p>
-      <a class="footer-whatsapp" href="https://wa.me/57{{ phone_digits }}?text={{ whatsapp_text | strip | url_encode }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.3-4.9A8.4 8.4 0 1 1 20.5 11.8Z"/><path d="M8.2 7.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.6 1 1.4 1.8 2.5 2.3.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.7-.1l1.7.8c.3.1.4.3.4.5 0 .3-.2 1.2-.8 1.6-.5.4-1.2.6-1.9.4-1-.2-2.3-.8-3.7-2-1.2-1-2-2.3-2.4-3.2-.4-1-.1-2.2.3-3Z"/></svg>Escríbenos por WhatsApp <span aria-hidden="true">↗</span></a>
-      <a class="footer-phone" href="tel:+57{{ phone_digits }}">Llámanos: <strong>+57 {{ settings.support_phone | default: '322 968 3625' | escape }}</strong></a>
-    </div>
-    <nav class="footer-policies" aria-label="Información y políticas">
-      <span class="eyebrow">INFORMACIÓN</span>
-      <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Política de privacidad</a>
-      {% if shop.refund_policy.url != blank %}<a href="{{ shop.refund_policy.url }}">Política de reembolsos</a>{% endif %}
-      {% if shop.shipping_policy.url != blank %}<a href="{{ shop.shipping_policy.url }}">Política de envíos</a>{% endif %}
-    </nav>
-    <div class="footer-bottom"><span>© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. Todos los derechos reservados.</span><a href="{{ routes.all_products_collection_url }}">Explorar la tienda <span aria-hidden="true">↗</span></a></div>
+    <nav class="footer-policies" aria-label="Políticas de la tienda"><a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Política de privacidad</a></nav>
   </div>
 </footer>
-{% schema %}{"name":"Pie de página","settings":[{"type":"text","id":"note","label":"Mensaje de marca","default":"Tecnología y accesorios elegidos para acompañarte cada día."}],"presets":[{"name":"Pie de página"}]}{% endschema %}
+{% schema %}{"name":"Pie de página","settings":[],"presets":[{"name":"Pie de página"}]}{% endschema %}

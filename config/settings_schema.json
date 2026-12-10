@@ -1,18 +1,76 @@
 [
-  {"name":"theme_info","theme_name":"Azul Nocturno","theme_author":"Tienda","theme_version":"1.0.0","theme_documentation_url":"https://shopify.dev/docs/storefronts/themes","theme_support_url":"https://help.shopify.com/"},
-  {"name":"Colores","settings":[
-    {"type":"color","id":"color_background","label":"Fondo","default":"#070b12"},
-    {"type":"color","id":"color_surface","label":"Paneles","default":"#101722"},
-    {"type":"color","id":"color_text","label":"Texto","default":"#f5f8ff"},
-    {"type":"color","id":"color_muted","label":"Texto secundario","default":"#aab5c5"},
-    {"type":"color","id":"color_accent","label":"Azul principal","default":"#258bff"},
-    {"type":"color","id":"color_accent_2","label":"Azul brillante","default":"#66c7ff"}
-  ]},
-  {"name":"Marca","settings":[
-    {"type":"image_picker","id":"logo","label":"Logo"},
-    {"type":"range","id":"logo_width","label":"Ancho del logo","min":80,"max":260,"step":10,"default":150},
-    {"type":"text","id":"support_label","label":"Texto de contacto","default":"¿Necesitas ayuda? Escríbenos"},
-    {"type":"url","id":"support_link","label":"Enlace de contacto"},{"type":"text","id":"support_phone","label":"Teléfono de WhatsApp (Colombia)","default":"322 968 3625"}
-  ]}
+  {
+    "name": "theme_info",
+    "theme_name": "Azul Nocturno",
+    "theme_author": "Tienda",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Colores",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Fondo",
+        "default": "#070b12"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Paneles",
+        "default": "#101722"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Texto",
+        "default": "#f5f8ff"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Texto secundario",
+        "default": "#aab5c5"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Azul principal",
+        "default": "#258bff"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_2",
+        "label": "Azul brillante",
+        "default": "#66c7ff"
+      }
+    ]
+  },
+  {
+    "name": "Marca",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Ancho del logo",
+        "min": 80,
+        "max": 260,
+        "step": 10,
+        "default": 150
+      },
+      {
+        "type": "text",
+        "id": "support_phone",
+        "label": "Teléfono de WhatsApp (Colombia)",
+        "default": "322 968 3625"
+      }
+    ]
+  }
 ]
-
