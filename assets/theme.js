@@ -21,7 +21,7 @@ function renderCartDrawer(cart) {
   const subtotal = cartDrawer.querySelector('[data-cart-subtotal]');
   const checkout = cartDrawer.querySelector('[data-cart-checkout]');
   if (count) count.textContent = cart.item_count;
-  if (subtotal) subtotal.textContent = formatCartMoney(cart.total_price, cart.currency);
+  if (subtotal) subtotal.textContent = formatCartMoney(cart.items_subtotal_price ?? cart.total_price, cart.currency);
   if (checkout) checkout.disabled = cart.item_count === 0;
   const whatsappOrder = cartDrawer.querySelector('[data-whatsapp-order]');
   if (whatsappOrder) {
@@ -30,27 +30,6 @@ function renderCartDrawer(cart) {
     const lines = (cart.items || []).map((item) => `• ${item.product_title || item.title}${item.variant_title && item.variant_title !== 'Default Title' ? ` (${item.variant_title})` : ''} — ${item.quantity} ud.`);
     const message = ['Hola, quiero realizar este pedido:', ...lines, `Subtotal: ${formatCartMoney(cart.items_subtotal_price ?? cart.total_price, cart.currency)}`, '¿Me ayudan a confirmar disponibilidad y envío?'].join('\n');
     whatsappOrder.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-  }
-  const shippingGoal = cartDrawer.querySelector('[data-free-shipping]');
-  if (shippingGoal) {
-    const goal = Number(shippingGoal.dataset.goalCents) || 10000000;
-    const shippingSubtotal = cart.items_subtotal_price ?? cart.total_price;
-    const progress = Math.min(100, Math.max(0, (shippingSubtotal / goal) * 100));
-    const remaining = Math.max(0, goal - shippingSubtotal);
-    const achieved = remaining === 0;
-    const title = shippingGoal.querySelector('[data-shipping-title]');
-    const note = shippingGoal.querySelector('[data-shipping-note]');
-    const fill = shippingGoal.querySelector('[data-shipping-fill]');
-    const marker = shippingGoal.querySelector('[data-shipping-marker]');
-    const progressBar = shippingGoal.querySelector('[data-shipping-progress]');
-    const goalAmount = shippingGoal.querySelector('[data-shipping-goal-amount]');
-    if (title) title.textContent = achieved ? '¡ENVÍO GRATIS DESBLOQUEADO!' : cart.item_count ? '¡YA CASI LO TIENES!' : '¡ARMA TU PEDIDO!';
-    if (note) note.textContent = achieved ? 'Tu pedido ya califica para envío gratis.' : cart.item_count ? `Añade ${formatCartMoney(remaining, cart.currency)} más para desbloquearlo.` : `Añade productos y llega a ${formatCartMoney(goal, cart.currency)} para el envío gratis.`;
-    if (fill) fill.style.width = `${progress}%`;
-    if (marker) marker.style.left = `${progress}%`;
-    if (progressBar) { progressBar.setAttribute('aria-valuenow', String(Math.round(progress))); progressBar.setAttribute('aria-valuetext', achieved ? 'Meta de envío gratis completada' : `${Math.round(progress)} por ciento de la meta`); }
-    if (goalAmount) goalAmount.textContent = formatCartMoney(goal, cart.currency);
-    shippingGoal.classList.toggle('is-achieved', achieved);
   }
   if (!itemsContainer) return;
   if (!cart.items?.length) {
@@ -283,6 +262,7 @@ if (levelBar) {
   fetch(`${shopRoot}cart.js`).then((response) => response.ok ? response.json() : null).then((cart) => { if (cart) updateLevels(cart); }).catch(() => {});
   document.addEventListener('cart:updated', (event) => { if (event.detail) updateLevels(event.detail); });
 }
+
 
 
 
