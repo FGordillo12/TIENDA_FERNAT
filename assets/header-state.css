@@ -1,0 +1,1 @@
+.music-toggle .music-wave{display:none}.music-toggle.is-playing .music-muted{display:none}.music-toggle.is-playing .music-wave{display:block}.music-toggle:disabled{opacity:.58;cursor:not-allowed}.music-toggle:disabled:hover{transform:none;border-color:rgba(225,239,255,.18);background:rgba(7,12,19,.56)}

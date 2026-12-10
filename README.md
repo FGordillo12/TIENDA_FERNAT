@@ -10,6 +10,8 @@ Tema inicial Online Store 2.0, hecho con Liquid, plantillas JSON, CSS y JavaScri
 - Colección, búsqueda básica, ficha de producto con variantes y página de carrito conectadas al catálogo de Shopify.
 - Productos destacados, alta opcional a boletín y navegación de tienda.
 - Diseño adaptable a móvil y escritorio.
+- Encabezado flotante con logo, acceso al carrito mediante icono y contador que se actualiza al añadir productos.
+- Control de música conectado al archivo de Shopify Files `lo_logre_cancion.mp3`; se puede cambiar desde la configuración del Encabezado. El cliente reproduce o pausa la canción con el botón. La reproducción inicia tras pulsarlo, según las reglas del navegador.
 
 Los productos se administran desde **Shopify → Productos**. Aparecen en el catálogo de la página principal en cuanto están publicados en la tienda online. Para que el selector de cantidades agrupe productos, asígnalos a una colección y elige esa colección en el bloque Categorías desde el editor del tema. Elige también una colección en Productos destacados si quieres filtrar esa cuadrícula.
 
@@ -17,7 +19,7 @@ Los productos se administran desde **Shopify → Productos**. Aparecen en el cat
 
 1. En Shopify abre **Tienda online → Temas → Añadir tema → Subir archivo ZIP**.
 2. Sube `azul-nocturno-shopify.zip` y previsualízalo antes de publicarlo.
-3. En **Personalizar**, coloca tu logo e imagen/avatar de portada, elige tus colecciones, colores, enlaces y menú.
+3. En **Personalizar**, coloca tu logo e imagen/avatar de portada, elige tus colecciones, colores y enlaces. Si tienes audio autorizado, súbelo en **Contenido → Archivos**, copia su URL y pégala en **Encabezado → Audio de fondo**.
 
 ## Conectar desde GitHub
 

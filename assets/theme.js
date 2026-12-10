@@ -1,6 +1,29 @@
 const shopRoot = window.Shopify?.routes?.root || '/';
 
 document.addEventListener('click', async (event) => {
+  const musicToggle = event.target.closest('[data-music-toggle]');
+  if (musicToggle) {
+    const audio = document.getElementById('store-background-music');
+    if (!audio) return;
+    if (audio.paused) {
+      try {
+        await audio.play();
+        musicToggle.classList.add('is-playing');
+        musicToggle.setAttribute('aria-pressed', 'true');
+        musicToggle.setAttribute('aria-label', 'Pausar música');
+        musicToggle.title = 'Pausar música';
+      } catch (_) {
+        musicToggle.setAttribute('aria-label', 'No se pudo reproducir el audio');
+      }
+    } else {
+      audio.pause();
+      musicToggle.classList.remove('is-playing');
+      musicToggle.setAttribute('aria-pressed', 'false');
+      musicToggle.setAttribute('aria-label', 'Reproducir música');
+      musicToggle.title = 'Reproducir música';
+    }
+    return;
+  }
   const category = event.target.closest('[data-category-dialog]');
   if (category) {
     const picker = document.getElementById(category.dataset.categoryDialog);
@@ -26,7 +49,7 @@ document.addEventListener('click', async (event) => {
       const cartResponse = await fetch(`${shopRoot}cart.js`);
       if (cartResponse.ok) {
         const cart = await cartResponse.json();
-        document.querySelectorAll('.cart-pill span').forEach((badge) => { badge.textContent = cart.item_count; });
+        document.querySelectorAll('[data-cart-count]').forEach((badge) => { badge.textContent = cart.item_count; badge.hidden = cart.item_count === 0; });
         document.dispatchEvent(new CustomEvent('cart:updated', { detail: cart }));
       }
       status.textContent = '¡Listo! Se añadieron tus productos.';
@@ -51,7 +74,7 @@ document.addEventListener('click', async (event) => {
     const cartResponse = await fetch(`${shopRoot}cart.js`);
     if (cartResponse.ok) {
       const cart = await cartResponse.json();
-      document.querySelectorAll('.cart-pill span').forEach((badge) => { badge.textContent = cart.item_count; });
+      document.querySelectorAll('[data-cart-count]').forEach((badge) => { badge.textContent = cart.item_count; badge.hidden = cart.item_count === 0; });
       document.dispatchEvent(new CustomEvent('cart:updated', { detail: cart }));
     }
     setTimeout(() => { button.innerHTML = original; button.disabled = false; }, 1500);
