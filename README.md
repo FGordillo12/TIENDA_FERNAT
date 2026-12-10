@@ -1,16 +1,17 @@
 # Azul Nocturno — tema Shopify
 
-Tema inicial Online Store 2.0, hecho con Liquid, plantillas JSON, CSS y JavaScript sin librerías externas. El diseño toma como referencia el fondo oscuro, acentos azules, tarjetas de categorías y selector de cantidades de las imágenes compartidas. Cambia el logo, avatar e imágenes desde el editor de Shopify.
+Tema inicial Online Store 2.0, hecho con Liquid, plantillas JSON, CSS y JavaScript sin librerías externas. La portada ahora sigue la referencia de compra: avatar a la izquierda, categorías con imagen/precio, panel para elegir cantidades, barra fija de progreso y nieve animada. La nieve usa canvas nativo, sin dependencias adicionales. Cambia el logo, tu avatar e imágenes de fondo desde el editor de Shopify.
 
 ## Qué incluye
 
-- Portada configurable con imagen propia, logo, colores y enlaces.
+- Portada nevada configurable con tu foto/avatar, imagen opcional de fondo, colores y enlaces.
 - Categorías vinculadas a colecciones del catálogo. Al elegir una categoría se abre un panel con sus productos, variantes, inventario disponible y selector de cantidad; se pueden añadir varios productos al carrito juntos.
+- Si las categorías todavía no tienen colección asignada, la portada presenta automáticamente productos del catálogo general. El catálogo de la portada también carga productos de la colección especial “Todos”.
 - Colección, búsqueda básica, ficha de producto con variantes y página de carrito conectadas al catálogo de Shopify.
 - Productos destacados, alta opcional a boletín y navegación de tienda.
 - Diseño adaptable a móvil y escritorio.
 
-Los productos se administran desde **Shopify → Productos**. Para que aparezcan en una categoría, asígnalos a la colección correspondiente y elige esa colección en el bloque Categorías desde el editor del tema. Elige también una colección en Productos destacados.
+Los productos se administran desde **Shopify → Productos**. Aparecen en el catálogo de la página principal en cuanto están publicados en la tienda online. Para que el selector de cantidades agrupe productos, asígnalos a una colección y elige esa colección en el bloque Categorías desde el editor del tema. Elige también una colección en Productos destacados si quieres filtrar esa cuadrícula.
 
 ## Instalar como ZIP
 
@@ -28,7 +29,7 @@ También puedes trabajar localmente con Shopify CLI: `shopify theme dev --store 
 
 ## Avatar, precios por volumen y apps
 
-La portada admite una foto tuya como imagen/avatar, y el logo se cambia desde el editor. El cambio de vestuario del avatar por niveles, los precios unitarios escalonados exactos y las reglas mayoristas necesitan una capa adicional de configuración: descuentos automáticos de Shopify o una app compatible, y para un avatar que cambie según el total del carrito, una sección a medida con tus ilustraciones/estados. El tema no inventa esos descuentos: el importe final debe provenir del carrito y checkout de Shopify.
+La barra de niveles se actualiza con el subtotal actual y permite cambiar sus cuatro metas en el editor. El avatar ilustrado es una imagen provisional de marca: sustitúyela por tu foto/avatar en el editor. Los niveles solo muestran el progreso; los precios unitarios escalonados exactos y las reglas mayoristas deben configurarse con descuentos automáticos de Shopify o una app compatible, porque el tema no cambia el importe final de forma independiente.
 
 Dropi u otro proveedor de dropshipping se conecta mediante su app/integración compatible con tu tienda. El tema muestra el catálogo de Shopify; no sincroniza proveedores, inventario o pedidos por sí mismo. Instala y configura la app en Shopify y los productos sincronizados se administran/publican allí.
 

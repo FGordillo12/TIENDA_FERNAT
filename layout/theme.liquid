@@ -11,6 +11,7 @@
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
   </head>
   <body>
+    <canvas class="snowfall" data-snowfall aria-hidden="true"></canvas>
     {% sections 'header-group' %}
     <main id="MainContent" role="main">{{ content_for_layout }}</main>
     {% sections 'footer-group' %}
